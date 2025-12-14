@@ -63,3 +63,4 @@ create table public.ai_reports (
 );
 alter table public.ai_reports enable row level security;
 create policy "Users can view own reports" on public.ai_reports for select using (auth.uid() = user_id);
+create policy "Users can insert own reports" on public.ai_reports for insert with check (auth.uid() = user_id);
